@@ -1,0 +1,25 @@
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: start; }
+.contact-intro h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+.contact-intro p { color: var(--muted); }
+.contact-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.6rem; }
+.contact-points li::before { content: "\2713"; color: var(--accent); font-weight: 800; margin-right: 0.5rem; }
+
+.contact-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); display: grid; gap: 1.1rem; }
+.field { display: grid; gap: 0.4rem; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field input, .field textarea {
+    width: 100%; font: inherit; padding: 0.75rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field.has-error input, .field.has-error textarea { border-color: #dc2626; background: #fef2f2; }
+.form-alert { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 10px; padding: 0.9rem 1rem; }
+.form-alert ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
+.thanks { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 4rem 0; }
+.thanks-card { max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2.5rem 2rem; box-shadow: var(--shadow); }
+.thanks-check { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1.2rem; display: grid; place-items: center; background: rgba(20, 184, 166, 0.15); color: var(--accent); font-size: 2rem; font-weight: 800; }
+
+@media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-form { padding: 1.4rem; }
+}
