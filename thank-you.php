@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/includes/helpers.php';
+
 $name = trim((string) ($_GET['name'] ?? ''));
-$name = mb_substr($name, 0, 100);
+$name = text_truncate($name, 100);
 $safeName = $name !== '' ? htmlspecialchars($name, ENT_QUOTES, 'UTF-8') : 'there';
 ?>
 <!DOCTYPE html>
