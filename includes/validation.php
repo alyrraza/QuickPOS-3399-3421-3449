@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/helpers.php';
+
 /**
  * Validate the contact form input.
  *
@@ -21,19 +23,19 @@ function validate_contact(array $input): array
 
     if ($data['name'] === '') {
         $errors['name'] = 'Please enter your name.';
-    } elseif (mb_strlen($data['name']) > 100) {
+    } elseif (text_length($data['name']) > 100) {
         $errors['name'] = 'Name must be 100 characters or fewer.';
     }
 
     if ($data['email'] === '') {
         $errors['email'] = 'Please enter your email address.';
-    } elseif (mb_strlen($data['email']) > 254 || filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) {
+    } elseif (text_length($data['email']) > 254 || filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) {
         $errors['email'] = 'Please enter a valid email address (for example name@example.com).';
     }
 
     if ($data['message'] === '') {
         $errors['message'] = 'Please enter a message.';
-    } elseif (mb_strlen($data['message']) > 2000) {
+    } elseif (text_length($data['message']) > 2000) {
         $errors['message'] = 'Message must be 2000 characters or fewer.';
     }
 
